@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:8.0
+    env_file: .env
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "8080:80"
+    env_file: .env
+    environment:
+      - APACHE_SERVER_NAME=localhost
+    depends_on:
+      - mysql
+
+  app:
+    build: ./app
+    env_file: .env
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
